@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QUIZ: Large Language Models and RAG</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#F1F0F8;--surface:#fff;--ink:#1D1B3A;--mute:#615F7C;--line:#D9D6EA;--acc:#5B46D6;--accbg:#E6E1FB;--amber:#E8962A;--red:#B83A4B;--redbg:#F9E3E6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121127;--surface:#1C1A38;--ink:#ECEAFB;--mute:#A4A1C4;--line:#33305A;--acc:#A99BFF;--accbg:#2A2560;--amber:#F2A33A;--red:#F08A98;--redbg:#3C1F2A;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) 18px calc(60px + env(safe-area-inset-bottom,0px))}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.2;margin:0 0 14px}
+h1{font-size:clamp(1.65rem,6vw,2.3rem)}h2{font-size:1.35rem}
+p{margin:0 0 14px}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:.85rem;margin-bottom:6px}
+.wave{display:flex;align-items:center;gap:3px;height:56px;margin:4px 0 22px}
+.wave i{flex:1;min-width:0;border-radius:4px;background:var(--line);transition:background .3s}
+.wave i.done{background:var(--acc)}.wave i.now{background:var(--amber)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 22px}
+.tag{display:inline-block;background:var(--amber);color:#1D1B3A;font-weight:500;font-size:.85rem;border-radius:6px;padding:2px 9px;margin-bottom:12px}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{text-align:left;font:400 1rem/1.4 "IBM Plex Sans",system-ui,sans-serif;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:13px 15px;min-height:48px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.ok{background:var(--accbg);border-color:var(--acc)}.opt.bad{background:var(--redbg);border-color:var(--red)}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.fb{border-left:4px solid var(--acc);padding:4px 0 4px 14px;margin:10px 0}.fb.bad{border-color:var(--red)}
+.btn{font:500 1rem "IBM Plex Sans",system-ui,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:13px 22px;min-height:48px;cursor:pointer;margin-top:10px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.end{text-align:center}.end p{margin:0 auto 14px}.big{font:800 4rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--acc)}
+a{color:var(--acc)}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:.88rem;text-align:center}
+@media(max-width:400px){.wave{gap:2px}.card{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){.wave i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>QUIZ: Large Language Models and RAG</h1>
+<div class="meta"><span id="lbl"></span><span id="score"></span></div>
+<div class="wave" id="wave" aria-hidden="true"></div>
+<div id="stage"></div>
+<footer>Based on <a href="large-language-models-and-rag.html">Large Language Models and RAG</a> and its cited sources.<br><a href="index.html">← Back to AI Lessons index</a></footer>
+</main>
+<script>
+// The first option is correct; options are shuffled when each question is displayed.
+const questions=[
+{q:"What task predates modern LLMs and is also used to train them?",o:["Predicting the next token","Looking up every answer in a database","Labeling every sentence by hand","Translating only between two languages"],e:"Next-token prediction predates transformers; transformers made it scalable."},
+{q:"What was a key limitation of n-gram language models?",o:["They used a small preceding context and generalized poorly","They required a vector database for every prediction","They could only process images","They had no vocabulary"],e:"N-grams count frequencies from a short preceding context rather than learning broad relationships."},
+{q:"What did word2vec contribute to language processing?",o:["Dense word vectors where similar meanings can be close","A way to store every document as a single word count","A rule for always choosing the most frequent word","A database of verified facts"],e:"Word2vec represents words as dense vectors, a precursor to embeddings used in retrieval."},
+{q:"Compared with RNNs, what helped transformers scale?",o:["Attention connects positions and enables parallel training","They process every token strictly one at a time during training","They eliminate the need for data","They store all training documents verbatim"],e:"RNNs process sequences sequentially; transformer attention allows positions to be processed in parallel during training."},
+{q:"What does an LLM produce for a given sequence of tokens?",o:["A probability distribution over possible next tokens","A verified list of facts","A complete answer in one indivisible step","A new database index"],e:"The model scores possible next tokens; a decoding method selects one."},
+{q:"How is a typical LLM response generated?",o:["Choose a token, append it, and repeat","Generate the entire response as a single token","Retrieve each sentence directly from a fact store","Change the model weights after every word"],e:"Generation repeatedly selects a next token using the sequence so far."},
+{q:"How does byte-pair encoding build a vocabulary?",o:["It repeatedly merges frequent adjacent pieces","It assigns a unique token to every sentence","It removes all rare words","It groups words solely by their meanings"],e:"BPE starts with small units and repeatedly merges frequent adjacent pairs."},
+{q:"How are uncommon words often represented by a subword tokenizer?",o:["As multiple token pieces","Only as one whole-word token","They cannot be represented","As a probability distribution rather than tokens"],e:"Common words may be single tokens, while rare words can be split into pieces."},
+{q:"Which items consume the context window's token budget?",o:["The prompt, retrieved passages, and generated answer","Only the user's question","Only the model's training data","Only retrieved document titles"],e:"The input and generated output share the available context budget."},
+{q:"What is an embedding?",o:["A fixed-length vector representing an item such as a passage","A guaranteed true answer","A human-written summary of every document","A setting that changes the sampling temperature"],e:"Embeddings represent items as vectors; distances or cosine similarity can approximate semantic similarity."},
+{q:"What do position embeddings help a transformer represent?",o:["The order of tokens","The truth of every statement","The age of the training dataset","The number of documents in a vector store"],e:"Token and position information together give the model information about identity and order."},
+{q:"What does attention allow a token representation to do?",o:["Combine information from other relevant token positions","Verify claims against the internet automatically","Replace the model's training data","Eliminate all context limits"],e:"Attention weights information from other positions when building a token's representation."},
+{q:"In attention, what are queries compared with to determine weights?",o:["Keys","Values","Document titles","Training labels"],e:"Queries are compared with keys; the resulting weights are used to combine values."},
+{q:"What is the role of values in attention?",o:["They supply information combined using attention weights","They set the context window size","They rank human preferences","They are the final generated words"],e:"Attention produces a weighted combination of value vectors."},
+{q:"Why use multiple attention heads?",o:["Different heads can track different relationships","Each head holds a complete copy of the internet","They ensure every answer is factual","They remove the need for tokenization"],e:"Different heads can learn different patterns, such as reference or syntax."},
+{q:"What does softmax do to output logits?",o:["Converts scores into a probability distribution","Retrieves source documents","Adds tokens to the vocabulary","Updates model weights during inference"],e:"Softmax normalizes the scores into probabilities that sum to one."},
+{q:"How does greedy decoding choose the next token?",o:["It selects the highest-probability token","It selects uniformly from every token","It always selects the longest word","It asks a human to rank tokens"],e:"Greedy decoding picks the top token at each step; sampled decoding draws from a distribution."},
+{q:"What does increasing temperature generally do to sampling?",o:["Flattens the distribution and makes lower-probability tokens more likely","Makes the distribution sharper and always deterministic","Adds new facts to the model","Changes the model's learned weights"],e:"Higher temperature increases variety by flattening the distribution; it can also reduce reliability."},
+{q:"How does top-k sampling restrict candidates?",o:["It keeps a fixed number of highest-scoring tokens","It keeps tokens until their probabilities total a chosen threshold","It keeps only tokens found in retrieved documents","It always keeps every token"],e:"Top-k selects a fixed-size shortlist before sampling."},
+{q:"What distinguishes top-p sampling from top-k?",o:["It keeps the smallest set reaching a chosen probability mass","It always keeps exactly p tokens","It changes the training data","It always chooses the most probable token"],e:"The size of the top-p shortlist adapts to the probability distribution."},
+{q:"What is the usual pretraining objective described in the lesson?",o:["Predict the next token in a large corpus","Rank retrieved chunks by cosine similarity","Manually label every answer as true or false","Train only on instruction-response pairs"],e:"Pretraining uses the text itself as supervision for next-token prediction."},
+{q:"What does supervised fine-tuning mainly teach a pretrained model?",o:["How to respond in the format shown by curated examples","How to retrieve every new document automatically","How to avoid all factual errors","How to expand its context window without limit"],e:"Instruction-response examples help turn a text-completion model into an instruction-following assistant."},
+{q:"What kind of feedback is central to RLHF as described in the lesson?",o:["Human rankings of model responses","A list of every correct answer","Only the number of tokens in a response","Automatic updates to a vector index"],e:"Human preferences can be used to train a reward model and guide optimization."},
+{q:"Which training stage is most directly associated with learning broad language patterns from a large corpus?",o:["Pretraining","Retrieval","Chunking","Top-p sampling"],e:"Pretraining builds broad linguistic and world knowledge; later stages shape format and behavior."},
+{q:"Why can a fluent LLM answer still be fabricated?",o:["Next-token prediction does not itself verify facts","Fluent text must have come from a trusted source","Every token is checked against a database","Sampling guarantees correctness"],e:"Plausible text is not necessarily factual, and the model's prediction objective does not verify claims."},
+{q:"Which is an example of a faithfulness error?",o:["An answer contradicts the supplied document","A retrieved document is too short to index","A tokenizer splits a word into pieces","A model uses a low temperature"],e:"A faithfulness error occurs when an answer misrepresents the evidence it was given."},
+{q:"What is a sensible response to an arithmetic or reasoning error?",o:["Verify the result and break the task into smaller steps","Assume retrieval alone will always fix it","Increase top-k without checking the answer","Treat fluent wording as proof"],e:"Retrieval can supply evidence, but it does not by itself solve every reasoning or arithmetic error."},
+{q:"What does 'lost in the middle' describe?",o:["Information buried in a long context may be used less reliably","The tokenizer drops the middle character of every word","The model deletes the middle of its vocabulary","A vector database stores only the first document"],e:"A longer context does not guarantee that all included evidence will be used equally well."},
+{q:"How do applications typically preserve conversation continuity across requests?",o:["They send relevant conversation text again","The model automatically updates its weights after each message","The model remembers all sessions without application support","They disable tokenization"],e:"Conversation history or other stored context must be supplied by the application; it is not automatic model memory."},
+{q:"Why might a standalone model lack current or private information?",o:["Its training has a cutoff and private material may not have been included","Its temperature is too low","Its tokenizer only accepts public words","Attention prevents it from reading prompts"],e:"A model cannot rely on knowledge acquired after training or on private data it was never given."},
+{q:"What does retrieval-augmented generation add before an answer is generated?",o:["Relevant external passages to the prompt","New model weights for every question","A guarantee that the answer is correct","A human ranking for every response"],e:"RAG retrieves evidence and supplies it as context without changing the model's weights."},
+{q:"Why split documents into chunks for RAG?",o:["To retrieve relevant passages rather than whole documents","To guarantee each answer is correct","To remove the need for an embedding model","To train the generator on each question"],e:"Chunking helps retrieval return manageable, relevant passages for the limited context window."},
+{q:"What can happen when chunks are too small?",o:["Important context around a claim can be lost","The context window becomes unlimited","All passages become identical","The model's weights are retrained"],e:"A small fragment may omit the surrounding information needed to interpret it."},
+{q:"What is a drawback of chunks that are too large?",o:["They can dilute relevance and waste context space","They cannot contain complete sentences","They guarantee a stale index","They prevent any vector from being stored"],e:"Large chunks may mix unrelated material and consume more of the context budget."},
+{q:"Why might adjacent chunks overlap?",o:["To preserve context across chunk boundaries","To update the generator's weights","To ensure every chunk has a different embedding model","To eliminate the need for retrieval"],e:"Overlap can keep information near a boundary together in at least one chunk."},
+{q:"What is typically stored in a vector index for retrieval?",o:["Embeddings of document chunks","Only the generator's sampling temperature","Human rankings of generated answers","The output probabilities for every future question"],e:"A vector store indexes chunk embeddings so similar passages can be found at query time."},
+{q:"How is a question usually matched to stored chunks in vector retrieval?",o:["Embed the question and compare it with chunk vectors","Count only exact character matches","Fine-tune the generator for each document","Pick chunks at random"],e:"The query is embedded using a compatible model, then compared with indexed vectors, often using cosine similarity."},
+{q:"What is an advantage of semantic vector search over exact keyword matching?",o:["It can find related passages that use different words","It guarantees the correct passage is always first","It makes document updates unnecessary","It proves retrieved claims are true"],e:"Embeddings can capture similarities in meaning even when the query and passage use different vocabulary."},
+{q:"Which steps are normally done before questions are asked in a RAG pipeline?",o:["Chunk documents, embed the chunks, and index them","Generate every possible answer","Retrain the LLM on each question","Sample the answer before retrieving"],e:"Chunking, embedding, and indexing prepare the document collection for retrieval."},
+{q:"What happens at question time in a typical RAG pipeline?",o:["Embed the question, retrieve chunks, and include them with the question in the prompt","Rebuild the model from scratch","Update every model weight using the answer","Skip retrieval and use only the index name"],e:"The retrieved chunks and question are placed in the prompt so the model can generate an answer grounded in them."},
+{q:"Which approach is generally better suited to supplying frequently changing private knowledge?",o:["RAG over an updated document index","Fine-tuning alone as a live document lookup","Increasing decoding temperature","Using greedy decoding instead of sampling"],e:"RAG can use an updated index to supply private or changing evidence without retraining the generator."},
+{q:"What does fine-tuning change that RAG typically does not?",o:["The model's weights","The text supplied in a prompt","The question asked by the user","The order of the words in a source document"],e:"Fine-tuning updates weights; RAG changes the evidence supplied in context."},
+{q:"Why can RAG make an answer more traceable?",o:["The answer can cite retrieved source passages","Every generated claim is automatically verified","The model remembers the entire index in its weights","The embedding model acts as a human reviewer"],e:"Retrieved chunks can be cited and inspected, although citations do not guarantee that the answer is faithful."},
+{q:"The right document was updated, but retrieval still returns its old content. What should you check?",o:["Whether the index was rebuilt or updated","Whether the model is using greedy decoding","Whether the question contains punctuation","Whether the output font is available"],e:"A stale index can continue returning old chunks after source documents change."},
+{q:"The retrieved chunks are irrelevant. Where should debugging start?",o:["Inspect and improve retrieval, including chunking and search","Assume the answer is correct if it sounds fluent","Only increase the output length","Immediately retrain the generator without inspecting evidence"],e:"Inspecting retrieved chunks separates retrieval problems from generation problems."},
+{q:"The right chunks were retrieved, but the answer contradicts them. What should you investigate?",o:["The prompt and the generator's use of the evidence","Only whether the documents were indexed","Whether the query was ever typed","The browser's display width"],e:"If the evidence is present but the answer is wrong, investigate the prompt or model behavior."},
+{q:"Why can retrieving too many chunks hurt an answer?",o:["Relevant evidence can be buried among distractors","It always changes the model's weights","It makes the vocabulary smaller","It guarantees the index is stale"],e:"More context can crowd out or obscure the relevant evidence and consume the token budget."}
+];
+const $=id=>document.getElementById(id);
+const wave=$("wave"),stage=$("stage");
+const heights=questions.map((_,i)=>26+Math.round(28*Math.abs(Math.sin(i*1.7+1))));
+wave.innerHTML=heights.map(h=>`<i style="height:${h}px"></i>`).join("");
+let pos=0,score=0,answered=false;
+function updateProgress(){
+ $("lbl").textContent=pos===questions.length?"Complete":`Question ${pos+1} of ${questions.length}`;
+ $("score").textContent=`${score}/${pos+(answered?1:0)} correct`;
+ [...wave.children].forEach((bar,i)=>bar.className=i<pos||(i===pos&&answered)?"done":i===pos?"now":"");
+}
+function shuffle(items){
+ const result=[...items];
+ for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}
+ return result;
+}
+function render(){
+ updateProgress();
+ if(pos===questions.length){
+  const pct=Math.round(score/questions.length*100);
+  stage.innerHTML=`<div class="card end"><h2 id="question-heading" tabindex="-1">Quiz complete!</h2><p>You completed <b>Large Language Models and RAG</b>.</p><div class="big">${score}/${questions.length}</div><p>${pct}% correct.</p><button class="btn" id="restart">Start again</button></div>`;
+  $("restart").onclick=()=>{pos=0;score=0;answered=false;render();window.scrollTo(0,0);$("question-heading").focus()};
+  return;
+ }
+ const item=questions[pos],order=shuffle(item.o.map((_,i)=>i));
+ stage.innerHTML=`<div class="card"><span class="tag">Question ${pos+1}</span><h2 id="question-heading" tabindex="-1">${item.q}</h2><div class="opts">${order.map(i=>`<button class="opt" type="button" data-i="${i}">${item.o[i]}</button>`).join("")}</div><div id="feedback" aria-live="polite"></div></div>`;
+ stage.querySelectorAll(".opt").forEach(button=>button.onclick=()=>{
+  if(answered)return;
+  answered=true;
+  const correct=Number(button.dataset.i)===0;
+  if(correct)score++;
+  stage.querySelectorAll(".opt").forEach(option=>{option.disabled=true;if(Number(option.dataset.i)===0)option.classList.add("ok")});
+  if(!correct)button.classList.add("bad");
+  updateProgress();
+  $("feedback").innerHTML=`<div class="fb ${correct?"":"bad"}"><b>${correct?"Correct.":"Not quite."}</b> ${item.e}</div><button class="btn" id="next">${pos===questions.length-1?"See my results":"Continue"}</button>`;
+  $("next").onclick=()=>{pos++;answered=false;render();window.scrollTo(0,0);$("question-heading").focus()};
+ });
+}
+render();
+</script>
+</body>
+</html>
