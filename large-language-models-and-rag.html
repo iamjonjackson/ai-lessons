@@ -2901,7 +2901,7 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="p paragraph-format-010"><span
     class="text-format-036">Objective: predict the next token on text drawn from a massive corpus (web pages, books, code). Every token of every document is a training example.</span></div><div
     class="p paragraph-format-010"><span
-    class="text-format-036">Loss: cross-entropy between the predicted distribution and the actual next token. Training is gradient descent on this loss over billions of examples.</span></div><div
+    class="text-format-036">The model is penalised by how little probability it gave the actual next token: cross-entropy. Training nudges all parameters to reduce that penalty, billions of times.</span></div><div
     class="p paragraph-format-010"><span
     class="text-format-036">No labels, no tasks, no human annotation. </span><span
     class="text-format-036">Just the</span><span
