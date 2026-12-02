@@ -2206,7 +2206,7 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="sh shape-layout-030"><div
     class="tx gl textbox-format-001"><div
     class="p paragraph-format-003"><span
-    class="text-format-011">Documents as word-count vectors. No semantics: “optimise” and “minimise” share a column with neither.</span></div></div></div><div
+    class="text-format-011">Documents as word-count vectors. Example: “optimise” and “minimise” have separate columns and counts, no semantic link.</span></div></div></div><div
     class="sh shape-layout-031"><div
     class="tx gl textbox-format-001"><div
     class="p paragraph-format-001"><span
@@ -3805,6 +3805,7 @@ const terms=[
  {t:"n-gram",pl:1,d:"A simple language model that predicts the next word from counts of the previous one or two words (n − 1 words of context)."},
  {t:"TF-IDF",cs:1,d:"Term frequency–inverse document frequency: a score that weights a word by how often it appears in a document against how common it is across all documents."},
  {t:"word2vec",d:"A 2013 technique that learns a dense vector for each word from the contexts it appears in, so words with similar meanings end up close together."},
+ {t:"RNN / LSTM",cs:1,d:"Recurrent neural networks (RNNs) and their long short-term memory (LSTM) variant: read tokens one at a time, carrying a hidden state forward from step to step."},
  {t:"RNN",cs:1,d:"Recurrent neural network: reads tokens one at a time and carries a hidden state forward from step to step."},
  {t:"LSTM",cs:1,d:"Long short-term memory: an RNN variant with gates that help it retain information over longer sequences."},
  {t:"Transformer",pl:1,d:"A neural network architecture introduced in 2017 that uses attention to relate every token in a sequence to every other, which allows training in parallel."},
@@ -3880,7 +3881,7 @@ function glossify(slide){
  const used=new Set();
  const walker=document.createTreeWalker(slide,NodeFilter.SHOW_TEXT,{acceptNode(n){
   const v=n.nodeValue.trim();
-  if(!v||(v.length>4&&v===v.toUpperCase()&&v!==v.toLowerCase()))return NodeFilter.FILTER_REJECT;
+  if(!v||(v.length>4&&v===v.toUpperCase()&&v!==v.toLowerCase()&&!terms.some(x=>x.cs&&x.re.test(v))))return NodeFilter.FILTER_REJECT;
   const el=n.parentElement;
   if(!el.closest(".gl")||el.closest("a,.term,svg"))return NodeFilter.FILTER_REJECT;
   return NodeFilter.FILTER_ACCEPT}});
