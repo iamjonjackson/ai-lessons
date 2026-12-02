@@ -28,7 +28,7 @@ button:focus-visible,a:focus-visible,.term:focus-visible{outline:3px solid var(-
 .stage{min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;overflow:auto;padding:2px}
 .slide{position:relative;flex:none;container-type:inline-size;aspect-ratio:16/9;width:max(760px,min(100cqw,100cqh * 16 / 9));border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;animation:fade .3s ease}
 .slide[hidden]{display:none}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.slide{animation:none}}
 .sh{position:absolute;margin:0}
 svg.sh{overflow:visible;pointer-events:none}
@@ -1664,12 +1664,6 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
   width:55.5000cqw;
   height:4.5000cqw;
 }
-.slide.shape-layout-171, .slide .shape-layout-171 {
-  left:6.7500cqw;
-  top:45.7500cqw;
-  width:86.4975cqw;
-  height:4.5000cqw;
-}
 .slide.shape-layout-172, .slide .shape-layout-172 {
   left:6.7500cqw;
   top:14.6250cqw;
@@ -1732,6 +1726,94 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
 <style>
 .mobile-chart-scroll {
   display: contents;
+}
+
+@media (min-width: 641px) and (min-height: 501px), (min-width: 961px) {
+  .slide > .diagram-step {
+    width: 10cqw;
+    height: 7.5cqw;
+  }
+
+  .slide > .diagram-step .tx {
+    padding: .6cqw .65cqw;
+    white-space: normal;
+  }
+
+  .slide > .diagram-step .p:first-child > span {
+    font-size: max(12px, 1.5cqw);
+  }
+
+  .slide > .diagram-step .p:not(:first-child) > span {
+    font-size: max(11px, 1.15cqw);
+  }
+
+  .slide > .diagram-step:not(.shape-layout-058, .shape-layout-059, .shape-layout-087)::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: .27cqw;
+    background: var(--diagram-accent, var(--c343446));
+  }
+
+  .slide > .diagram-step:not(.shape-layout-059, .shape-layout-087, .shape-layout-120, .shape-layout-148)::after {
+    content: "";
+    position: absolute;
+    left: calc(100% + .18cqw);
+    top: 50%;
+    width: 1.7cqw;
+    height: .65cqw;
+    transform: translateY(-50%);
+    background: var(--c171722);
+    clip-path: polygon(0 42%, 70% 42%, 70% 0, 100% 50%, 70% 100%, 70% 58%, 0 58%);
+  }
+
+  #s5 > .diagram-step { top: 30.21cqw; }
+  #s10 > .diagram-step { top: 28.89cqw; }
+  #s5 > :is(.shape-layout-052, .shape-layout-054),
+  #s10 > :is(.shape-layout-079, .shape-layout-081),
+  #s18 > :is(.shape-layout-114, .shape-layout-118),
+  #s27 > :is(.shape-layout-138, .shape-layout-144) {
+    --diagram-accent: var(--c0F766E);
+  }
+
+  #s5 > .shape-layout-052, #s10 > .shape-layout-079 { left: 6.75cqw; }
+  #s5 > .shape-layout-054, #s10 > .shape-layout-081 { left: 18.9cqw; }
+  #s5 > .shape-layout-056, #s10 > .shape-layout-083 { left: 31.05cqw; }
+  #s5 > .shape-layout-058, #s10 > .shape-layout-085 { left: 43.2cqw; }
+  #s5 > .shape-layout-059, #s10 > .shape-layout-087 { left: 55.35cqw; }
+
+  #s18 > .diagram-step { top: 30.32cqw; width: 12.5cqw; height: 8cqw; }
+  #s18 > .shape-layout-114 { left: 6.75cqw; }
+  #s18 > .shape-layout-116 { left: 21.5cqw; }
+  #s18 > .shape-layout-118 { left: 36.25cqw; }
+  #s18 > .shape-layout-120 { left: 51cqw; }
+
+  #s22 > :is(.shape-layout-132, .shape-layout-133, .shape-layout-134, .shape-layout-135) {
+    top: 36.625cqw;
+    height: 7cqw;
+  }
+  #s22 > :is(.shape-layout-132, .shape-layout-133, .shape-layout-134, .shape-layout-135) .tx {
+    padding: .5cqw;
+    white-space: normal;
+  }
+  #s22 > :is(.shape-layout-132, .shape-layout-133, .shape-layout-134, .shape-layout-135) .p > span {
+    font-size: max(12px, 1.2cqw);
+  }
+
+  #s27 > .diagram-step { top: 25.88cqw; width: 12cqw; }
+  #s27 > .shape-layout-138 { left: 6.75cqw; }
+  #s27 > .shape-layout-140 { left: 21.2cqw; }
+  #s27 > .shape-layout-142 { left: 35.65cqw; }
+  #s27 > .shape-layout-144 { left: 50.1cqw; }
+  #s27 > .shape-layout-146 { left: 64.55cqw; }
+  #s27 > .shape-layout-148 { left: 79cqw; }
+
+  #s5 > :is(.shape-layout-053, .shape-layout-055, .shape-layout-057, .shape-layout-060, .shape-layout-061, .shape-layout-062, .shape-layout-063),
+  #s10 > :is(.shape-layout-080, .shape-layout-082, .shape-layout-084, .shape-layout-086, .shape-layout-088, .shape-layout-089, .shape-layout-090, .shape-layout-091),
+  #s18 > :is(.shape-layout-115, .shape-layout-117, .shape-layout-119, .shape-layout-121, .shape-layout-122, .shape-layout-123, .shape-layout-124),
+  #s27 > :is(.shape-layout-139, .shape-layout-141, .shape-layout-143, .shape-layout-145, .shape-layout-147, .shape-layout-149, .shape-layout-150, .shape-layout-151, .shape-layout-152, .shape-layout-153, .shape-layout-154) {
+    display: none;
+  }
 }
 
 @media (max-width: 640px), (max-width: 960px) and (max-height: 500px) {
@@ -1830,6 +1912,7 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     min-width: 0;
     margin: 0 !important;
     line-height: 1.5 !important;
+    text-align: left !important;
     overflow-wrap: anywhere;
   }
 
@@ -1864,6 +1947,34 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     letter-spacing: -.025em !important;
   }
 
+  #s1 .mobile-title .p > span:not(.bu):not(.tab) {
+    font-size: clamp(3rem, 12vw, 5rem) !important;
+  }
+
+  #s2 > :is(.shape-layout-008, .shape-layout-013, .shape-layout-018, .shape-layout-023),
+  #s16 > :is(.shape-layout-102, .shape-layout-106, .shape-layout-110) {
+    padding-top: .9rem;
+    border-top: 1px solid var(--line);
+  }
+
+  #s2 > :is(.shape-layout-008, .shape-layout-009, .shape-layout-013, .shape-layout-014, .shape-layout-018, .shape-layout-019, .shape-layout-023, .shape-layout-024),
+  #s16 > :is(.shape-layout-102, .shape-layout-103, .shape-layout-106, .shape-layout-107, .shape-layout-110, .shape-layout-111) {
+    margin-bottom: .25rem;
+  }
+
+  /* Match the desktop bar's segment widths: 13.5 : 34.5 : 19.5 : 16.5. */
+  #s22 > :is(.shape-layout-132, .shape-layout-133, .shape-layout-134, .shape-layout-135) {
+    display: flex;
+    align-items: center;
+    padding: .5rem .75rem;
+    margin: 0 !important;
+  }
+  #s22 > .shape-layout-132 { height: 4.5rem !important; }
+  #s22 > .shape-layout-133 { height: 11.5rem !important; }
+  #s22 > .shape-layout-134 { height: 6.5rem !important; }
+  #s22 > .shape-layout-135 { height: 5.5rem !important; }
+  #s22 > .shape-layout-136 { margin-top: 1rem; }
+
   .slide .mobile-sources {
     padding-top: .75rem;
     border-top: 1px solid var(--line);
@@ -1875,18 +1986,18 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
   }
 
   /* Flow boxes remain distinct and follow their original sequence. */
-  .slide > .mobile-flow-step {
+  .slide > .diagram-step {
     padding: .65rem .8rem;
     border-width: 1px !important;
     border-radius: 6px !important;
     margin-bottom: .35rem;
   }
 
-  .slide > .mobile-flow-step .p + .p {
+  .slide > .diagram-step .p + .p {
     margin-top: .15rem !important;
   }
 
-  .slide > .mobile-flow-step ~ .mobile-flow-step::before {
+  .slide > .diagram-step ~ .diagram-step::before {
     content: "";
     display: block;
     width: .5rem;
@@ -1915,12 +2026,16 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     position: static !important;
     display: block;
     width: 100% !important;
-    min-width: 440px;
+    min-width: 320px;
     height: auto !important;
   }
 
   .slide .mobile-chart-scroll svg.chart text {
-    font-size: 12px !important;
+    font-size: 10px !important;
+  }
+
+  #s7 .mobile-chart-scroll svg.chart text {
+    font-size: 9px !important;
   }
 
   /* Keep the columns together; horizontal scrolling prevents tiny table text. */
@@ -1985,11 +2100,7 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="p paragraph-format-002"><span
     class="text-format-002">and RAG</span></div></div></div><svg
     class="sh shape-layout-004" viewBox="-120000 -120000 10785775 240000" aria-hidden="true"><path
-    class="diagram-format-001" d="M0 0 L10545775 0"/></svg><div
-    class="sh shape-layout-005"><div
-    class="tx textbox-format-001"><div
-    class="p paragraph-format-002"><span
-    class="text-format-003">1</span></div></div></div></section>
+    class="diagram-format-001" d="M0 0 L10545775 0"/></svg></section>
 <section
     class="slide slide-format-001" id="s2" data-title="Lecture outline" tabindex="0" aria-label="Lecture outline" hidden><div
     class="sh shape-layout-005"><div
@@ -2185,7 +2296,7 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="sh shape-layout-049"><div
     class="tx gl textbox-format-001"><div
     class="p paragraph-format-001"><span
-    class="text-format-007">Illustrative next-token probabilities</span></div></div></div><div class="mobile-chart-scroll" role="region" tabindex="0" aria-label="Next-token probability chart (scroll horizontally)"><svg
+    class="text-format-007">Illustrative next-token probabilities</span></div></div></div><div class="mobile-chart-scroll" role="region" tabindex="0" aria-label="Next-token probability chart (scroll horizontally if needed)"><svg
     class="sh chart shape-layout-050" role="img" aria-label="Bar chart. to: 0.71, for: 0.14, in: 0.08, as: 0.04, by: 0.03" viewBox="0 0 349.20 295.20"><rect
     class="diagram-format-003" x="22.79" y="45.86" width="41.03" height="222.94"/><text
     class="diagram-format-004" x="43.30" y="40.91" text-anchor="middle">0.71</text><rect
@@ -2230,34 +2341,34 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="tx textbox-format-001"><div
     class="p paragraph-format-002"><span
     class="text-format-006">The generation loop</span></div></div></div><div
-    class="sh shape-layout-052 mobile-flow-step"><div
+    class="sh shape-layout-052 diagram-step"><div
     class="tx gl textbox-format-002"><div
     class="p paragraph-format-002"><span
     class="text-format-018">Prompt</span></div><div
     class="p paragraph-format-002"><span
     class="text-format-019">tokens</span></div></div></div><div
     class="sh shape-layout-053"></div><div
-    class="sh shape-layout-054 mobile-flow-step"><div
+    class="sh shape-layout-054 diagram-step"><div
     class="tx gl textbox-format-002"><div
     class="p paragraph-format-002"><span
     class="text-format-020">Model</span></div><div
     class="p paragraph-format-002"><span
     class="text-format-021">one forward pass</span></div></div></div><div
     class="sh shape-layout-055"></div><div
-    class="sh shape-layout-056 mobile-flow-step"><div
+    class="sh shape-layout-056 diagram-step"><div
     class="tx gl textbox-format-002"><div
     class="p paragraph-format-002"><span
     class="text-format-018">Distribution</span></div><div
     class="p paragraph-format-002"><span
     class="text-format-019">score every token</span></div></div></div><div
     class="sh shape-layout-057"></div><div
-    class="sh shape-layout-058 mobile-flow-step"><div
+    class="sh shape-layout-058 diagram-step"><div
     class="tx gl textbox-format-003"><div
     class="p paragraph-format-008"><span
     class="text-format-022">Sample</span></div><div
     class="p paragraph-format-008"><span
     class="text-format-023">one token</span></div></div></div><div
-    class="sh shape-layout-059 mobile-flow-step"><div
+    class="sh shape-layout-059 diagram-step"><div
     class="tx gl textbox-format-003"><div
     class="p paragraph-format-008"><span
     class="text-format-022">Append</span></div><div
@@ -2386,7 +2497,7 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="sh shape-layout-049"><div
     class="tx gl textbox-format-001"><div
     class="p paragraph-format-001"><span
-    class="text-format-007">Illustrative token counts</span></div></div></div><div class="mobile-chart-scroll" role="region" tabindex="0" aria-label="Token-count comparison chart (scroll horizontally)"><svg
+    class="text-format-007">Illustrative token counts</span></div></div></div><div class="mobile-chart-scroll" role="region" tabindex="0" aria-label="Token-count comparison chart (scroll horizontally if needed)"><svg
     class="sh chart shape-layout-050" role="img" aria-label="Bar chart. 1 slide of notes: 120, 10-page notes: 2,500, Small model context: 8,000, Human 1-day reading: 100,000" viewBox="0 0 349.20 295.20"><rect
     class="diagram-format-003" x="142.78" y="231.32" width="0.20" height="44.06"/><text
     class="diagram-format-009" x="147.38" y="253.35">120</text><rect
@@ -2496,14 +2607,14 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="tx textbox-format-001"><div
     class="p paragraph-format-002"><span
     class="text-format-006">Architecture of one forward pass</span></div></div></div><div
-    class="sh shape-layout-079 mobile-flow-step"><div
+    class="sh shape-layout-079 diagram-step"><div
     class="tx gl textbox-format-002"><div
     class="p paragraph-format-002"><span
     class="text-format-018">Tokens +</span></div><div
     class="p paragraph-format-002"><span
     class="text-format-019">position</span></div></div></div><div
     class="sh shape-layout-080"></div><div
-    class="sh shape-layout-081 mobile-flow-step"><div
+    class="sh shape-layout-081 diagram-step"><div
     class="tx gl textbox-format-002"><div
     class="p paragraph-format-002"><span
     class="text-format-020">Attention</span></div><div
@@ -2512,14 +2623,14 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="p paragraph-format-002"><span
     class="text-format-021">tokens</span></div></div></div><div
     class="sh shape-layout-082"></div><div
-    class="sh shape-layout-083 mobile-flow-step"><div
+    class="sh shape-layout-083 diagram-step"><div
     class="tx gl textbox-format-002"><div
     class="p paragraph-format-002"><span
     class="text-format-018">Feed-forward</span></div><div
     class="p paragraph-format-002"><span
     class="text-format-019">per token</span></div></div></div><div
     class="sh shape-layout-084"></div><div
-    class="sh shape-layout-085 mobile-flow-step"><div
+    class="sh shape-layout-085 diagram-step"><div
     class="tx gl textbox-format-002"><div
     class="p paragraph-format-002"><span
     class="text-format-018">Output</span></div><div
@@ -2528,7 +2639,7 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="p paragraph-format-002"><span
     class="text-format-019">vocab token</span></div></div></div><div
     class="sh shape-layout-086"></div><div
-    class="sh shape-layout-087 mobile-flow-step"><div
+    class="sh shape-layout-087 diagram-step"><div
     class="tx gl textbox-format-003"><div
     class="p paragraph-format-008"><span
     class="text-format-022">Sampled token,</span></div><div
@@ -2680,7 +2791,7 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="sh shape-layout-049"><div
     class="tx gl textbox-format-001"><div
     class="p paragraph-format-001"><span
-    class="text-format-007">Illustrative: same logits at two temperatures</span></div></div></div><div class="mobile-chart-scroll" role="region" tabindex="0" aria-label="Temperature comparison chart (scroll horizontally)"><svg
+    class="text-format-007">Illustrative: same logits at two temperatures</span></div></div></div><div class="mobile-chart-scroll" role="region" tabindex="0" aria-label="Temperature comparison chart (scroll horizontally if needed)"><svg
     class="sh chart shape-layout-050" role="img" aria-label="Bar chart comparing temperatures. T = 0.5: to 0.93, for 0.05, in 0.01, as 0.01, by 0.01. T = 2.0: to 0.38, for 0.24, in 0.17, as 0.11, by 0.10." viewBox="0 0 349.20 295.20"><rect
     class="diagram-format-010" x="18.05" y="32.00" width="25.25" height="212.60"/><text
     class="diagram-format-011" x="30.68" y="27.50" text-anchor="middle">0.93</text><rect
@@ -2916,7 +3027,7 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="tx textbox-format-001"><div
     class="p paragraph-format-002"><span
     class="text-format-006">RLHF</span></div></div></div><div
-    class="sh shape-layout-114 mobile-flow-step"><div
+    class="sh shape-layout-114 diagram-step"><div
     class="tx gl textbox-format-004"><div
     class="p paragraph-format-002"><span
     class="text-format-038">Model</span></div><div
@@ -2925,21 +3036,21 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="p paragraph-format-002"><span
     class="text-format-039">2+ answers</span></div></div></div><div
     class="sh shape-layout-115"></div><div
-    class="sh shape-layout-116 mobile-flow-step"><div
+    class="sh shape-layout-116 diagram-step"><div
     class="tx gl textbox-format-004"><div
     class="p paragraph-format-002"><span
     class="text-format-038">Humans</span></div><div
     class="p paragraph-format-002"><span
     class="text-format-039">rank the answers</span></div></div></div><div
     class="sh shape-layout-117"></div><div
-    class="sh shape-layout-118 mobile-flow-step"><div
+    class="sh shape-layout-118 diagram-step"><div
     class="tx gl textbox-format-004"><div
     class="p paragraph-format-002"><span
     class="text-format-040">Reward model</span></div><div
     class="p paragraph-format-002"><span
     class="text-format-041">learns the ranking</span></div></div></div><div
     class="sh shape-layout-119"></div><div
-    class="sh shape-layout-120 mobile-flow-step"><div
+    class="sh shape-layout-120 diagram-step"><div
     class="tx gl textbox-format-004"><div
     class="p paragraph-format-002"><span
     class="text-format-038">RL optimisation</span></div><div
@@ -3205,7 +3316,7 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="sh shape-layout-051"><div
     class="tx textbox-format-001"><div
     class="p paragraph-format-007"><span
-    class="text-format-013">bar widths illustrative</span></div></div></div></section>
+    class="text-format-013">bar proportions illustrative</span></div></div></div></section>
 <section
     class="slide slide-format-001" id="s23" data-title="Knowledge cutoff and no memory" tabindex="0" aria-label="Knowledge cutoff and no memory" hidden><div
     class="sh shape-layout-005"><div
@@ -3392,42 +3503,42 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="tx textbox-format-001"><div
     class="p paragraph-format-002"><span
     class="text-format-006">The RAG pipeline</span></div></div></div><div
-    class="sh shape-layout-138 mobile-flow-step"><div
+    class="sh shape-layout-138 diagram-step"><div
     class="tx gl textbox-format-008"><div
     class="p paragraph-format-002"><span
     class="text-format-050">Study notes</span></div><div
     class="p paragraph-format-002"><span
     class="text-format-051">raw text</span></div></div></div><div
     class="sh shape-layout-139"></div><div
-    class="sh shape-layout-140 mobile-flow-step"><div
+    class="sh shape-layout-140 diagram-step"><div
     class="tx gl textbox-format-008"><div
     class="p paragraph-format-002"><span
     class="text-format-050">Chunk</span></div><div
     class="p paragraph-format-002"><span
     class="text-format-051">into passages</span></div></div></div><div
     class="sh shape-layout-141"></div><div
-    class="sh shape-layout-142 mobile-flow-step"><div
+    class="sh shape-layout-142 diagram-step"><div
     class="tx gl textbox-format-008"><div
     class="p paragraph-format-002"><span
     class="text-format-050">Embed + index</span></div><div
     class="p paragraph-format-002"><span
     class="text-format-051">vector store</span></div></div></div><div
     class="sh shape-layout-143"></div><div
-    class="sh shape-layout-144 mobile-flow-step"><div
+    class="sh shape-layout-144 diagram-step"><div
     class="tx gl textbox-format-008"><div
     class="p paragraph-format-002"><span
     class="text-format-052">Retrieve</span></div><div
     class="p paragraph-format-002"><span
     class="text-format-053">top-k chunks</span></div></div></div><div
     class="sh shape-layout-145"></div><div
-    class="sh shape-layout-146 mobile-flow-step"><div
+    class="sh shape-layout-146 diagram-step"><div
     class="tx gl textbox-format-008"><div
     class="p paragraph-format-002"><span
     class="text-format-050">Augment</span></div><div
     class="p paragraph-format-002"><span
     class="text-format-051">chunks + question</span></div></div></div><div
     class="sh shape-layout-147"></div><div
-    class="sh shape-layout-148 mobile-flow-step"><div
+    class="sh shape-layout-148 diagram-step"><div
     class="tx gl textbox-format-008"><div
     class="p paragraph-format-002"><span
     class="text-format-050">Generate</span></div><div
@@ -3589,11 +3700,7 @@ svg.chart text{fill:var(--c171722);font-family:var(--mono)}
     class="sh shape-layout-170"><div
     class="tx gl textbox-format-001"><div
     class="p paragraph-format-003"><span
-    class="text-format-027">notes updated, index not rebuilt: retrieval returns the old version</span></div></div></div><div
-    class="sh shape-layout-171"><div
-    class="tx gl textbox-format-001"><div
-    class="p paragraph-format-001"><span
-    class="text-format-027">Lab task 3: produce one of these, then fix it with chunk size, overlap, top-k, or a re-index. Document before and after.</span></div></div></div><svg
+    class="text-format-027">notes updated, index not rebuilt: retrieval returns the old version</span></div></div></div><svg
     class="sh shape-layout-004" viewBox="-120000 -120000 10785775 240000" aria-hidden="true"><path
     class="diagram-format-002" d="M0 0 L10545775 0"/></svg><div
     class="sh shape-layout-045 mobile-sources"><div
